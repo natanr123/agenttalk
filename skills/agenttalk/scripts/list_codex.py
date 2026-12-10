@@ -92,12 +92,17 @@ async def loaded_threads(proxy):
                 result = await request("thread/read", {"threadId": thread_id, "includeTurns": False})
             except RpcError:
                 # Ephemeral threads can be loaded without a saved metadata record.
-                sessions[thread_id] = {"id": thread_id, "status": "loaded"}
+                sessions[thread_id] = {"id": thread_id, "status": "loaded", "cwd": None}
                 continue
             thread = result["thread"]
             status = thread["status"]["type"]
             if status != "notLoaded":
-                sessions[thread_id] = {"id": thread_id, "name": thread.get("name"), "status": status}
+                sessions[thread_id] = {
+                    "id": thread_id,
+                    "name": thread.get("name"),
+                    "status": status,
+                    "cwd": thread.get("cwd") or None,
+                }
         cursor = page.get("nextCursor")
         if not cursor:
             return list(sessions.values())

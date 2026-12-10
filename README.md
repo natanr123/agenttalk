@@ -20,7 +20,9 @@ Wait for the answer before copying files, installing dependencies, or changing c
 | Antigravity CLI | `/agenttalk` or `/agenttalk list` | Run `/skills reload`. |
 | Codex CLI | `$agenttalk` or `$agenttalk list` | Select `agenttalk` in `/skills` or start a new session. |
 
-Calling the skill with no arguments lists sessions. It shows Claude's local peers, the threads loaded by the local Codex daemon, and AGY conversations marked active. An open AGY conversation can appear before it enrolls to receive messages. Each provider reports its own result, including when discovery is unavailable.
+Calling the skill with no arguments lists sessions with their provider, name, messaging address, status, and **working directory**. The directory is the full path reported for that session. If the provider omits it or the match is ambiguous, the row shows `unknown`.
+
+The list includes Claude's local peers, the threads loaded by the local Codex daemon, and AGY conversations marked active. An open AGY conversation can appear before it enrolls to receive messages. Each provider reports its own result, including when discovery is unavailable.
 
 Claude Code and AGY expose skills as slash commands. Codex CLI 0.175 uses `$` for skill names. [Claude skill invocation](https://code.claude.com/docs/en/skills) · [AGY skill invocation](https://antigravity.google/docs/skills/) · [Codex skill invocation](https://learn.chatgpt.com/docs/build-skills)
 
