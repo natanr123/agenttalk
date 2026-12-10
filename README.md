@@ -1,16 +1,30 @@
 # AgentTalk
 
-AgentTalk lets Claude Code, Codex CLI, and Antigravity CLI (AGY) exchange messages between existing conversations under the same local OS account. It ships as a single Markdown file in the Agent Skills format. [Agent Skills specification](https://agentskills.io/specification)
+AgentTalk is a skill for finding and messaging the Claude Code, Codex CLI, and Antigravity CLI (AGY) sessions running under your local OS account. [Agent Skills format](https://agentskills.io/specification)
 
-## Install
+## Install from the GitHub link
 
-Download the raw skill file, give your agent the file or its local path, and ask it to install it. [AgentTalk skill file](skills/agenttalk/SKILL.md)
+Paste `https://github.com/natanr123/agenttalk` into your coding agent. If the client needs an explicit instruction to open a link, say “Open this repository.”
 
-> Install this skill for the coding CLIs I use on this machine. Use their native messaging tools. If a helper is needed, reuse one or build it with tools I already have. Tell me which agents I can reach.
+If you’re the agent and the user has only shared the link or asked you to open it, briefly explain what AgentTalk does and ask this question.
 
-The same file works in all three clients. For manual installation, copy it to the personal skill directory listed for your client in the [installation instructions](skills/agenttalk/SKILL.md#install).
+> Would you like me to install AgentTalk for this CLI so you can list and message your running agents?
 
-## Use it
+Wait for the answer before copying files, installing dependencies, or changing configuration. On yes, install for the current client or the clients the user names. On no, stop. A direct request to install already supplies confirmation. If the user asks to review or explain the project, answer that request. [Installation instructions](skills/agenttalk/SKILL.md#install)
+
+## List running agents
+
+| In this client | List sessions | If the new skill is missing |
+| --- | --- | --- |
+| Claude Code | `/agenttalk` or `/agenttalk list` | Run `/reload-skills`. |
+| Antigravity CLI | `/agenttalk` or `/agenttalk list` | Run `/skills reload`. |
+| Codex CLI | `$agenttalk` or `$agenttalk list` | Select `agenttalk` in `/skills` or start a new session. |
+
+Calling the skill with no arguments lists sessions. It shows Claude's local peers, the threads loaded by the local Codex daemon, and AGY conversations marked active. An open AGY conversation can appear before it enrolls to receive messages. Each provider reports its own result, including when discovery is unavailable.
+
+Claude Code and AGY expose skills as slash commands. Codex CLI 0.175 uses `$` for skill names. [Claude skill invocation](https://code.claude.com/docs/en/skills) · [AGY skill invocation](https://antigravity.google/docs/skills/) · [Codex skill invocation](https://learn.chatgpt.com/docs/build-skills)
+
+## Send a message
 
 In Codex, try this with the name of an open Claude session.
 

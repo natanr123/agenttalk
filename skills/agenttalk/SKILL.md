@@ -1,6 +1,6 @@
 ---
 name: agenttalk
-description: Send messages and route replies between local Claude Code, Codex CLI, and Antigravity CLI (agy) sessions. Use when asked to contact another coding agent, find a recipient, or set up local agent messaging.
+description: List running local Claude Code, Codex CLI, and Antigravity CLI (agy) sessions, send messages, and route replies. Use when AgentTalk is invoked or the user asks to find or contact another coding agent.
 license: MIT
 ---
 
@@ -10,7 +10,9 @@ Deliver messages through the receiver's native interface under the same local OS
 
 ## Install
 
-On an installation request, copy this file intact to `agenttalk/SKILL.md` under each requested client's personal skills directory.
+If the user simply hands you the GitHub URL or this file, or only asks you to open it, ask “Would you like me to install AgentTalk for this CLI so you can list and message your running agents?” Wait for a yes before making installation or configuration changes. If the user already asked you to install, proceed. If they asked about the project, answer their question.
+
+Copy `skills/agenttalk/` from the repository to `agenttalk/` under the current client's personal skills directory. Fetch both `SKILL.md` and `scripts/list_codex.py` from the same revision. On update, preserve local setup notes. Install in additional clients when requested. If given only this Markdown file, you can obtain the complete bundle from the repository. [AgentTalk skill directory](https://github.com/natanr123/agenttalk/tree/main/skills/agenttalk)
 
 | Client | Personal skills directory |
 | --- | --- |
@@ -18,7 +20,7 @@ On an installation request, copy this file intact to `agenttalk/SKILL.md` under 
 | Codex CLI | `~/.agents/skills/` |
 | Antigravity CLI | `~/.gemini/config/skills/` |
 
-Claude Code has its own messaging tools. To call them from Codex or AGY, reuse an existing MCP connection to `claude mcp serve` if it exposes `ListAgents` and `SendMessage`. Otherwise merge the corresponding entry below into the caller's configuration, using the Claude profile and runtime directory of the receiver.
+These are the default directories. Honor any configured profile paths. Claude Code has its own messaging tools. When Claude is installed and the caller is Codex or AGY, reuse an existing MCP connection to `claude mcp serve` if it exposes `ListAgents` and `SendMessage`. Otherwise merge the corresponding entry below into the caller's configuration, using the Claude profile and runtime directory of the receiver.
 
 For Codex CLI, add the server to `~/.codex/config.toml`. [Codex MCP configuration](https://developers.openai.com/codex/mcp/)
 
@@ -44,9 +46,23 @@ For AGY, add the server under `mcpServers` in `~/.gemini/config/mcp_config.json`
 }
 ```
 
-After loading the configuration, check that both messaging tools appear. For a Codex destination, check `codex queue --help`. For an AGY destination, check `agy agentapi --help` and whether the receiver has enrolled.
+When Codex is installed, use a client tool that lists loaded threads on its existing local app server, or verify the bundled script runs with `uv`. With Python alone, install `wsproto>=1.2,<2` in a private virtual environment for the skill and record its interpreter path in the local setup notes. An equivalent helper in another runtime also works.
+
+After loading the skill and configuration, run the read-only list below and report which providers responded. For messaging, check that Claude exposes `SendMessage`, that `codex queue --help` works for Codex, and that `agy agentapi --help` works for AGY, as applicable. An AGY receiver also needs enrollment.
 
 If you build a helper, record its invocation with argument placeholders in `references/local-setup.md` in each participating client's installed skill directory. This lets senders use the same receiver registration. Keep session credentials in the private registration.
+
+Finish by giving the user the command for their client. Claude Code and AGY expose `/agenttalk` and accept `/agenttalk list`. Reload a newly added skill with `/reload-skills` in Claude or `/skills reload` in AGY if needed. In Codex CLI, use `$agenttalk list` or select `agenttalk` via `/skills`. [Claude skills](https://code.claude.com/docs/en/skills) · [AGY skills](https://antigravity.google/docs/skills/) · [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+
+## List running agents
+
+When invoked alone or with `list`, query all three providers now and display the results. Listing is read-only. Sending a message or enrolling a receiver requires a request for that action.
+
+- **Claude Code.** Use the native or configured MCP `ListAgents` tool. Follow any listing cursor. Take the local peer-session rows, retaining each listed name, optional `[ref]`, and status. Omit cloud sessions and in-process teammates. [Claude session discovery](https://code.claude.com/docs/en/cross-session-messaging)
+- **Codex CLI.** Query the existing local daemon with `thread/loaded/list`, following `nextCursor`. Use `thread/read` with `includeTurns: false` for names and status, or show the ID if metadata is unavailable. The bundled `scripts/list_codex.py` does this through `codex app-server proxy`. Run it relative to the installed skill's directory using `uv run --script scripts/list_codex.py`, or use Python with `wsproto` installed. The proxy connects to the running daemon. Sessions isolated with `--no-daemon` or on other servers have separate inventories. [Codex app-server protocol](https://learn.chatgpt.com/docs/app-server)
+- **Antigravity CLI.** Run `agy conversations list --limit 0` and filter the output locally. Use the `STATUS` and `TITLE` header positions to read the status field and keep rows whose trimmed status is exactly `active`. Return the conversation UUID and title. In AGY's listing, `active` means open in a CLI or App process and `idle` means saved and closed. Enrollment is only needed for delivery. [AGY conversation status](https://antigravity.google/docs/cli/conversations/)
+
+Show the provider, name when available, address to use for sending, and native status. For a successful empty query show “none open.” If a CLI, daemon, helper, or permission is missing, mark that provider “unavailable” with the reason and continue with the others. Use current discovery results. A history picker or a recent-tasks list alone cannot establish that a session is open.
 
 ## Choose the receiving agent
 
