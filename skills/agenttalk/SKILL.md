@@ -1,6 +1,6 @@
 ---
 name: agenttalk
-description: List running local Claude Code, Codex CLI, and Antigravity CLI (agy) sessions, send messages, and route replies. Use when AgentTalk is invoked or the user asks to find another agent, send a message to one, or configure AgentTalk delivery to Claude.
+description: List running local Claude Code, Codex CLI, and Antigravity CLI (agy) sessions, send messages, and route replies. Use when asked to install or reinstall AgentTalk, configure Claude delivery, find or message another agent, or invoke AgentTalk.
 license: MIT
 ---
 
@@ -10,9 +10,14 @@ Deliver messages through the receiver's native interface under the same local OS
 
 ## Install
 
-If the user shares only the GitHub URL or this file, or only asks you to open it, offer installation and wait for the answer before changing anything. When Claude Code is installed, ask “Install AgentTalk for this CLI and let Claude deliver peer messages automatically? This applies to all peer senders across your Claude profile and can release messages already waiting. You can also say ‘install only.’” A yes to this question selects both actions. “Install only” selects the skill alone. A no ends setup. If Claude is absent, offer just the installation. If the user asks about the project, answer their question.
+Follow the Install section from the requested revision. At the start of **every install or user-requested reinstall** with Claude Code available, ask how to handle automatic delivery. This includes reinstalls where every file matches the requested revision and profiles where delivery is already configured. A delivery choice the user explicitly included in this request counts as their answer for this run.
 
-A direct install request authorizes the installation. If the user also requests automatic delivery, apply it in the same pass. If they requested only installation and gave no delivery preference, complete the install and offer automatic delivery once when Claude is available. On routine updates, keep the user's choice. An explicit request to enable delivery on an existing install runs just the delivery step.
+- **Explicit install or reinstall.** The user has authorized installing the skill. Ask “Should AgentTalk enable automatic message delivery for this Claude profile? This applies to all peer senders and can release messages already waiting.” Offer **Enable automatic delivery** and **Keep my current settings**. If the existing setting is known, include it with the second option. An unset user preference means Claude uses its default delivery rules.
+- **Bare link, file, or request to open it.** Briefly describe the skill and combine permission to install with the delivery choice. Offer **Install and enable**, **Install only**, and **Cancel**. If Claude is absent, offer just the installation. If the user asked a question about the project, answer it.
+
+In Claude Code use `AskUserQuestion` when available. Otherwise present the choices as a standalone question in chat. Wait for the reply before copying files, changing settings, reporting setup complete, or resuming other work. If the user asks for status while the question is open, answer and keep the choice pending.
+
+On **enable**, apply the [automatic delivery setting](#automatic-claude-delivery). On **keep my current settings** or **install only**, continue with the existing preference. Declining the installation itself ends setup. Matching files let you skip the copy step after the choice. An explicit request just to enable delivery on an existing install runs the delivery step directly.
 
 Copy the entire `skills/agenttalk/` directory, including `SKILL.md` and `scripts/`, from one repository revision to `agenttalk/` under the current client's personal skills directory. On update, preserve local setup notes. Install in additional clients when requested. If given only this Markdown file, you can obtain the complete bundle from the repository. [AgentTalk skill directory](https://github.com/natanr123/agenttalk/tree/main/skills/agenttalk)
 

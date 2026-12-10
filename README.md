@@ -4,13 +4,17 @@ AgentTalk is a skill for finding and messaging the Claude Code, Codex CLI, and A
 
 ## Install from the GitHub link
 
-Paste `https://github.com/natanr123/agenttalk` into your coding agent. If the client needs an explicit instruction to open a link, say “Open this repository.”
+Paste `https://github.com/natanr123/agenttalk` into your coding agent. If it needs a prompt to open the link, say “Open this repository.” For a reinstall, send this message.
 
-If you’re the agent and the user has only shared the link or asked you to open it, briefly explain what AgentTalk does. When Claude Code is installed, ask this question.
+> Reinstall AgentTalk from https://github.com/natanr123/agenttalk
 
-> Install AgentTalk for this CLI and let Claude deliver peer messages automatically? This applies to all peer senders across your Claude profile and can release messages already waiting. You can also say “install only.”
+Use the install instructions from the requested revision. When Claude Code is available, ask the user the following question at the **start of each install and every requested reinstall**. Ask even if the installed files already match GitHub or a previous install recorded a delivery preference.
 
-Wait for the answer before making changes. A **yes** to that question installs the skill and configures automatic delivery. **Install only** installs the skill with the user's existing delivery preference. On **no**, stop. If Claude Code is absent, offer the skill installation alone. A direct install request authorizes installation. If the user also requests automatic Claude delivery, apply both in one pass. If they ask to review the project, answer that request. [Installation instructions](skills/agenttalk/SKILL.md#install)
+> Should AgentTalk enable automatic message delivery for this Claude profile? This applies to all peer senders and can release messages already waiting.
+
+For an explicit install or reinstall, offer **Enable automatic delivery** and **Keep my current settings**. In Claude Code, use the `AskUserQuestion` dialog when available. Otherwise ask directly in chat. Wait for the answer before continuing setup or reporting completion. An explicit delivery choice in the current request already answers the question.
+
+If the user shared only the link or asked to open it, briefly explain AgentTalk and offer **Install and enable**, **Install only**, and **Cancel** in one question. If Claude Code is absent, offer just the skill installation. For a request to review the repository, answer the review request. [Installation instructions](skills/agenttalk/SKILL.md#install)
 
 Already installed? Tell your agent “Enable automatic Claude delivery for AgentTalk.” You can change the preference later in Claude’s `/config` under **Messaging → Messages from your other sessions**. [Claude message settings](https://code.claude.com/docs/en/cross-session-messaging#control-inbound-messages)
 
