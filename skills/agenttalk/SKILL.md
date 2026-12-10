@@ -1,6 +1,6 @@
 ---
 name: agenttalk
-description: List running local Claude Code, Codex CLI, and Antigravity CLI (agy) sessions, send messages, and route replies. Use when AgentTalk is invoked or the user asks to find or contact another coding agent.
+description: List running local Claude Code, Codex CLI, and Antigravity CLI (agy) sessions, send messages, and route replies. Use when AgentTalk is invoked or the user asks to find another agent, send a message to one, or configure AgentTalk delivery to Claude.
 license: MIT
 ---
 
@@ -10,7 +10,9 @@ Deliver messages through the receiver's native interface under the same local OS
 
 ## Install
 
-If the user simply hands you the GitHub URL or this file, or only asks you to open it, ask “Would you like me to install AgentTalk for this CLI so you can list and message your running agents?” Wait for a yes before making installation or configuration changes. If the user already asked you to install, proceed. If they asked about the project, answer their question.
+If the user shares only the GitHub URL or this file, or only asks you to open it, offer installation and wait for the answer before changing anything. When Claude Code is installed, ask “Install AgentTalk for this CLI and let Claude deliver peer messages automatically? This applies to all peer senders across your Claude profile and can release messages already waiting. You can also say ‘install only.’” A yes to this question selects both actions. “Install only” selects the skill alone. A no ends setup. If Claude is absent, offer just the installation. If the user asks about the project, answer their question.
+
+A direct install request authorizes the installation. If the user also requests automatic delivery, apply it in the same pass. If they requested only installation and gave no delivery preference, complete the install and offer automatic delivery once when Claude is available. On routine updates, keep the user's choice. An explicit request to enable delivery on an existing install runs just the delivery step.
 
 Copy the entire `skills/agenttalk/` directory, including `SKILL.md` and `scripts/`, from one repository revision to `agenttalk/` under the current client's personal skills directory. On update, preserve local setup notes. Install in additional clients when requested. If given only this Markdown file, you can obtain the complete bundle from the repository. [AgentTalk skill directory](https://github.com/natanr123/agenttalk/tree/main/skills/agenttalk)
 
@@ -20,7 +22,23 @@ Copy the entire `skills/agenttalk/` directory, including `SKILL.md` and `scripts
 | Codex CLI | `~/.agents/skills/` |
 | Antigravity CLI | `~/.gemini/config/skills/` |
 
-These are the default directories. Honor any configured profile paths. Claude Code has its own messaging tools. When Claude is installed and the caller is Codex or AGY, reuse an existing MCP connection to `claude mcp serve` if it exposes `ListAgents` and `SendMessage`. Otherwise merge the corresponding entry below into the caller's configuration, using the Claude profile and runtime directory of the receiver.
+These are the default directories. Honor any configured profile paths.
+
+### Automatic Claude delivery
+
+When the user selects automatic delivery, merge `"crossSessionInbound": "accept"` at the top level of the **receiving Claude profile's user settings**, including when running the installer from Codex or AGY. Use `settings.json` in `CLAUDE_CONFIG_DIR` when set, otherwise `~/.claude/settings.json` (on Windows, `%USERPROFILE%\.claude\settings.json`). Create the file with the object below if it is absent. In an existing file, edit just this key. An existing `accept` already satisfies the request. If the file cannot be read or safely edited, report that and finish the skill installation.
+
+```json
+{
+  "crossSessionInbound": "accept"
+}
+```
+
+Read back the saved preference and report the change, including the previous value if you replaced one. Managed settings, a receiver's `--settings` override, and stricter project or local settings can still govern delivery. If one applies, identify it when known. To undo the change, restore the prior value or remove the key if it was previously absent. [Claude's setting precedence](https://code.claude.com/docs/en/settings-reference#crosssessioninbound)
+
+### Connect the clients
+
+Claude Code has its own messaging tools. When Claude is installed and the caller is Codex or AGY, reuse an existing MCP connection to `claude mcp serve` if it exposes `ListAgents` and `SendMessage`. Otherwise merge the corresponding entry below into the caller's configuration, using the Claude profile and runtime directory of the receiver.
 
 For Codex CLI, add the server to `~/.codex/config.toml`. [Codex MCP configuration](https://developers.openai.com/codex/mcp/)
 

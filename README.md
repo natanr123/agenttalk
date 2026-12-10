@@ -6,11 +6,13 @@ AgentTalk is a skill for finding and messaging the Claude Code, Codex CLI, and A
 
 Paste `https://github.com/natanr123/agenttalk` into your coding agent. If the client needs an explicit instruction to open a link, say “Open this repository.”
 
-If you’re the agent and the user has only shared the link or asked you to open it, briefly explain what AgentTalk does and ask this question.
+If you’re the agent and the user has only shared the link or asked you to open it, briefly explain what AgentTalk does. When Claude Code is installed, ask this question.
 
-> Would you like me to install AgentTalk for this CLI so you can list and message your running agents?
+> Install AgentTalk for this CLI and let Claude deliver peer messages automatically? This applies to all peer senders across your Claude profile and can release messages already waiting. You can also say “install only.”
 
-Wait for the answer before copying files, installing dependencies, or changing configuration. On yes, install for the current client or the clients the user names. On no, stop. A direct request to install already supplies confirmation. If the user asks to review or explain the project, answer that request. [Installation instructions](skills/agenttalk/SKILL.md#install)
+Wait for the answer before making changes. A **yes** to that question installs the skill and configures automatic delivery. **Install only** installs the skill with the user's existing delivery preference. On **no**, stop. If Claude Code is absent, offer the skill installation alone. A direct install request authorizes installation. If the user also requests automatic Claude delivery, apply both in one pass. If they ask to review the project, answer that request. [Installation instructions](skills/agenttalk/SKILL.md#install)
+
+Already installed? Tell your agent “Enable automatic Claude delivery for AgentTalk.” You can change the preference later in Claude’s `/config` under **Messaging → Messages from your other sessions**. [Claude message settings](https://code.claude.com/docs/en/cross-session-messaging#control-inbound-messages)
 
 ## List running agents
 
