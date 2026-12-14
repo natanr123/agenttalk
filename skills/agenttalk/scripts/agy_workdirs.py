@@ -9,21 +9,7 @@ import sys
 from pathlib import PurePosixPath, PureWindowsPath
 from uuid import UUID
 
-
-async def request(process, request_id, method, params):
-    packet = {"jsonrpc": "2.0", "id": request_id, "method": method, "params": params}
-    process.stdin.write((json.dumps(packet) + "\n").encode("utf-8"))
-    await process.stdin.drain()
-    async for line in process.stdout:
-        response = json.loads(line)
-        if isinstance(response, dict) and response.get("id") == request_id and "method" not in response:
-            if "error" in response:
-                raise RuntimeError(response["error"].get("message", "AGY rejected the request"))
-            result = response.get("result")
-            if not isinstance(result, dict):
-                raise ValueError(f"Invalid result for {method}")
-            return result
-    raise RuntimeError("AGY closed the connection before replying")
+from stdio_rpc import request, stdio_server
 
 
 async def collect_directories(process, directories):
@@ -67,25 +53,8 @@ async def lookup(directories):
     agy = shutil.which("agy")
     if agy is None:
         raise RuntimeError("The agy CLI could not be found on PATH")
-    process = await asyncio.create_subprocess_exec(
-        agy, "acp", "--stdio",
-        stdin=asyncio.subprocess.PIPE,
-        stdout=asyncio.subprocess.PIPE,
-        limit=16 * 1024 * 1024,  # An ACP reply can list many saved sessions on one line.
-    )
-    try:
+    async with stdio_server(agy, "acp", "--stdio") as process:
         await asyncio.wait_for(collect_directories(process, directories), timeout=30)
-    finally:
-        process.stdin.close()
-        try:
-            await asyncio.wait_for(process.communicate(), timeout=3)
-        except asyncio.TimeoutError:
-            if process.returncode is None:
-                try:
-                    process.kill()
-                except ProcessLookupError:
-                    pass
-            await process.communicate()
 
 
 def main():
