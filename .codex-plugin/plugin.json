@@ -1,0 +1,26 @@
+{
+  "name": "rogerover",
+  "version": "0.1.0",
+  "description": "Find live Claude Code, Codex CLI and Antigravity sessions by project. Send messages and get replies locally or over SSH.",
+  "author": { "name": "natanr123" },
+  "homepage": "https://github.com/natanr123/rogerover",
+  "repository": "https://github.com/natanr123/rogerover",
+  "license": "MIT",
+  "keywords": ["messaging", "coding-agents", "claude-code", "codex", "antigravity", "ssh"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "RogerOver",
+    "shortDescription": "Message live coding agents locally or over SSH.",
+    "longDescription": "Find running Claude Code, Codex CLI and Antigravity sessions by project, ask a question and route the reply to this conversation. Uses native inboxes without a relay server or shared message files.",
+    "developerName": "natanr123",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/natanr123/rogerover",
+    "defaultPrompt": [
+      "Use RogerOver to list my running coding agents and their working directories.",
+      "Use RogerOver to check which of my SSH peers can send replies to this computer."
+    ],
+    "brandColor": "#087F70",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

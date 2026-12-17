@@ -77,7 +77,7 @@ async def loaded_threads(proxy):
         await send_json({"id": request_id, "method": method, "params": params})
         return await asyncio.wait_for(receive_result(method, request_id), RESPONSE_TIMEOUT)
 
-    await request("initialize", {"clientInfo": {"name": "agenttalk", "version": "1"}})
+    await request("initialize", {"clientInfo": {"name": "rogerover", "version": "1"}})
     await send_json({"method": "initialized"})
 
     sessions = {}

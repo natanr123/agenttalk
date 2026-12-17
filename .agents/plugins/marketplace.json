@@ -1,0 +1,12 @@
+{
+  "name": "rogerover",
+  "interface": { "displayName": "RogerOver" },
+  "plugins": [
+    {
+      "name": "rogerover",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

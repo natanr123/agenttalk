@@ -1,0 +1,6 @@
+{
+  "name": "rogerover",
+  "version": "0.1.0",
+  "logo": "assets/icon.png",
+  "description": "Find and message running Claude Code, Codex CLI and Antigravity sessions locally or over SSH."
+}

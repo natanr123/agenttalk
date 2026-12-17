@@ -1,0 +1,5 @@
+interface:
+  display_name: "RogerOver"
+  short_description: "Message running coding agents locally or over SSH"
+  brand_color: "#087F70"
+  default_prompt: "Use $rogerover to list my running coding agents and their working directories."

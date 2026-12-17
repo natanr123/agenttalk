@@ -1,72 +1,118 @@
-# AgentTalk
+<p align="center">
+  <img src="assets/icon.png" width="96" height="96" alt="Two handheld radios exchanging a signal">
+</p>
 
-AgentTalk is a skill for finding and messaging Claude Code, Codex CLI, and Antigravity CLI (AGY) sessions on your computer or another computer over SSH. It delivers messages to each agent's native inbox. [Agent Skills format](https://agentskills.io/specification)
+<h1 align="center">RogerOver</h1>
+<p align="center"><strong>Your coding agents are on the same frequency.</strong></p>
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#find-a-session">Find a session</a> ·
+  <a href="#connect-two-computers">SSH setup</a> ·
+  <a href="https://github.com/natanr123/rogerover/releases">Releases</a>
+</p>
 
-## Install from the GitHub link
+Ask Claude Code which test failed in a Codex session on another computer. Get the answer back in the conversation you already have open.
 
-Paste `https://github.com/natanr123/agenttalk` into your coding agent. If it needs a prompt to open the link, say “Open this repository.” For a reinstall, send this message.
+![Illustrated exchange. Claude Code on a laptop asks Codex on a studio PC which test failed. Codex reports a 401 in test_refresh and replies over SSH.](assets/rogerover.gif)
 
-> Reinstall AgentTalk from https://github.com/natanr123/agenttalk
+RogerOver finds running **Claude Code**, **Codex CLI** and **Antigravity CLI** sessions by project. It uses each client's native messaging tools. Across computers, questions and replies travel directly over SSH. No relay server, shared inbox files or extra background service.
 
-Use the install instructions from the requested revision. When Claude Code is available, ask the user the following question at the **start of each install and every requested reinstall**. Ask even if the installed files already match GitHub or a previous install recorded a delivery preference.
+## Install
 
-> Should AgentTalk enable automatic message delivery for this Claude profile? This applies to all peer senders and can release messages already waiting.
+Paste this into your coding agent.
 
-For an explicit install or reinstall, offer **Enable automatic delivery** and **Keep my current settings**. In Claude Code, use the `AskUserQuestion` dialog when available. Otherwise ask directly in chat. Wait for the answer before continuing setup or reporting completion. An explicit delivery choice in the current request already answers the question.
+> Install RogerOver from https://github.com/natanr123/rogerover
 
-If the user shared only the link or asked to open it, briefly explain AgentTalk and offer **Install and enable**, **Install only**, and **Cancel** in one question. If Claude Code is absent, offer just the skill installation. For a request to review the repository, answer the review request. [Installation instructions](skills/agenttalk/SKILL.md#install)
+The agent installs the [skill](skills/rogerover/SKILL.md) for the current client and checks which providers are available. If Claude Code is installed, you choose whether to accept peer messages automatically or keep your current settings. You can also download the [skill ZIP](https://github.com/natanr123/rogerover/releases/latest/download/rogerover-skill.zip).
 
-Already installed? Tell your agent “Enable automatic Claude delivery for AgentTalk.” You can change the preference later in Claude’s `/config` under **Messaging → Messages from your other sessions**. [Claude message settings](https://code.claude.com/docs/en/cross-session-messaging#control-inbound-messages)
+**For the installing agent** — Read the [install instructions](skills/rogerover/SKILL.md#install) from the requested revision first. When given only the link, offer to install. At the start of every install and requested reinstall with Claude Code available, ask about automatic delivery and wait for the answer, even when the installed files match. Use `AskUserQuestion` in Claude Code when available. An explicit choice in the current request counts as the answer.
 
-## Connect two computers
+<details>
+<summary>Install with the skills CLI</summary>
 
-Give your agent the SSH destinations you already use for both computers. For example, on a laptop running Claude Code, ask it to set up a studio PC running Codex.
+With Node.js installed, choose the clients and installation scope when prompted.
 
-> Install AgentTalk on this laptop for Claude Code and on alex@studio for Codex. Set up two-way SSH messaging. The studio can SSH back to this laptop as alex@laptop. Verify both directions.
+```sh
+npx skills add natanr123/rogerover --skill rogerover
+```
 
-The installer should configure the named peers, check the return connection, and list live sessions on each computer. SSH messaging uses OpenSSH and Python 3.9+ on each side. Replies need an SSH login back to the sending computer. The private peer settings store connection names and routes. Questions and replies travel through SSH without shared files. [Setup and troubleshooting](skills/agenttalk/references/ssh.md#setup)
+Then ask your agent to **finish RogerOver setup**. The package manager installs the files. The agent checks the native tools, offers Claude delivery settings and configures any requested SSH peers.
 
-Once paired, ask for a reply in the same conversation.
+</details>
 
-> Ask the Codex session working in my web project on studio which test failed. Have it reply here.
+<details>
+<summary>Install as a plugin in Claude Code, Codex CLI or Antigravity</summary>
 
-AgentTalk checks that the originating session is reachable and sends its return address with the question. The other agent runs the reply command over SSH. [Send and reply examples](skills/agenttalk/references/ssh.md#send-and-reply)
+Choose one installation method per client to avoid duplicate commands. These plugin marketplaces live in this repository.
 
-## List running agents
+**Claude Code** — Run this inside Claude Code, then use `/reload-plugins` if needed.
 
-| In this client | List sessions | If the new skill is missing |
+```text
+/plugin install rogerover --marketplace natanr123/rogerover
+```
+
+**Codex CLI** — Run these commands in a terminal, then open Codex.
+
+```sh
+codex plugin marketplace add natanr123/rogerover
+codex plugin add rogerover@rogerover
+```
+
+**Antigravity CLI** — Install from a checkout.
+
+```sh
+git clone https://github.com/natanr123/rogerover.git
+agy plugin install ./rogerover
+```
+
+After installing, ask your agent to **finish RogerOver setup**. To list sessions through the plugin, use `/rogerover:rogerover list` in Claude Code, select `rogerover:rogerover` in Codex's skills picker, or use `/rogerover list` in Antigravity.
+
+</details>
+
+## Find a session
+
+| Personal skill | List running agents | Refresh after installation |
 | --- | --- | --- |
-| Claude Code | `/agenttalk` or `/agenttalk list` | Run `/reload-skills`. |
-| Antigravity CLI | `/agenttalk` or `/agenttalk list` | Run `/skills reload`. |
-| Codex CLI | `$agenttalk` or `$agenttalk list` | Select `agenttalk` in `/skills` or start a new session. |
+| Claude Code | `/rogerover` | `/reload-skills` |
+| Codex CLI | `$rogerover list` | Select `rogerover` in `/skills` or start a new session |
+| Antigravity CLI | `/rogerover` | `/skills reload` |
 
-Calling the skill with no arguments lists local sessions and configured SSH peers. Use `list local` to stay on this computer or `list studio` to see just that peer. For example, run `/agenttalk list studio` in Claude or `$agenttalk list studio` in Codex.
-
-The list shows the host, provider, session name or messaging address, **Session ID**, status, and full **working directory**. Each Claude row keeps the short messaging reference beside the name and shows the full UUID in its own column.
+The list includes this computer and configured peers. Add `list local` for this computer only or `list studio` for one peer. Here is an example with two projects.
 
 | Host | Provider | Session / address | Session ID | Status | Working directory |
 | --- | --- | --- | --- | --- | --- |
-| studio | Claude Code | `api-review [71be32]` | `e60b74a1-1860-435e-a273-a2d21dad907f` | idle | `/home/alex/api` |
+| laptop | Claude Code | `web [71be32]` | `e60b74a1-1860-435e-a273-a2d21dad907f` | idle | `/home/alex/web` |
+| studio | Codex CLI | API tests | `019b1075-b67b-70f1-a919-7caa7d383770` | active | `/home/alex/api` |
 
-To [resume a Claude conversation](https://code.claude.com/docs/en/cli-reference), run `claude --resume <session-id>` on the listed computer in the working directory. For the example above, use `claude --resume e60b74a1-1860-435e-a273-a2d21dad907f`. If a directory or ID is missing or ambiguous, AgentTalk shows `unknown` for that value.
+Claude uses the short reference for messaging. To [resume the conversation](https://code.claude.com/docs/en/cli-reference), run `claude --resume <session-id>` with the full UUID in that project's directory on the listed computer. Ambiguous or missing values appear as `unknown`.
 
-The list includes Claude's local peers, the threads loaded by the local Codex daemon, and AGY conversations marked active. An open AGY conversation can appear before it enrolls to receive messages. Each provider reports its own result, including when discovery is unavailable.
+## Ask for a reply
 
-Claude Code and AGY expose skills as slash commands. Codex CLI 0.175 uses `$` for skill names. [Claude skill invocation](https://code.claude.com/docs/en/skills) · [AGY skill invocation](https://antigravity.google/docs/skills/) · [Codex skill invocation](https://learn.chatgpt.com/docs/build-skills)
+Tell your agent which project you mean and where the answer should go.
 
-## Send a message
+> Ask the Claude session working in my web project what response code it expects. Have it reply here.
 
-In Codex, try this with the name of an open Claude session.
+> Ask the Codex session in the API project on studio which test failed. Reply here with the test name and error.
 
-> Ask my Claude session named api-review which integration test failed. Have it reply to this Codex thread.
+A submission receipt means the receiving tool accepted the message. The agent's reply confirms it processed the question. If a session closes or a connection fails, check delivery before retrying.
 
-| Receiver | How the message arrives |
+## Connect two computers
+
+Both accounts need Python 3.9+, OpenSSH, and access to the destination CLI. For replies, each computer must be able to SSH to the other using an existing verified login. Give your agent both destinations.
+
+> Set up RogerOver for Claude Code on this laptop and Codex on alex@studio. The studio can SSH back as alex@laptop. Verify both directions.
+
+RogerOver checks the return route to the originating session before submitting a question. It stores peer names and routes in `~/.config/rogerover/peers.json`. Messages travel on SSH standard input. [SSH setup, checks and examples](skills/rogerover/references/ssh.md)
+
+## What each client needs
+
+| Client | Discovery and delivery |
 | --- | --- |
-| Claude Code | Its native `ListAgents` and `SendMessage` tools locate the session and deliver to its inbox. The receiver's inbound settings apply. |
-| Codex CLI | `codex queue` addresses an existing thread by UUID or exact name. |
-| Antigravity CLI | A receiving conversation registers its local connection, then senders use AGY's native `agentapi send-message`. |
+| Claude Code | `ListAgents` and `claude agents --json` find live peers. `SendMessage` delivers to the chosen address, subject to the receiver's settings. |
+| Codex CLI | The existing app server lists loaded threads. The bundled discovery script uses `uv` or Python with `wsproto`. `codex queue` targets a thread by UUID. |
+| Antigravity CLI | Active conversations appear before enrollment. Receiving messages requires a local registration helper and an enrolled conversation. The skill includes an [example using AgentAPI](skills/rogerover/SKILL.md#enroll-an-agy-receiver). |
 
-Claude Code and Codex CLI provide the tools for messaging each other. Receiving in AGY requires a local helper shared by the participating clients. The skill includes an example send function. The installing agent can choose the language and registration method. AGY delivery has been tested on Linux with a desktop session keyring.
+**Claude delivery** — Enabling automatic delivery applies to all peer senders for that Claude profile and can release messages already waiting. You can change it in [Claude's messaging settings](https://code.claude.com/docs/en/cross-session-messaging#control-inbound-messages). Normal client history and permission settings still apply.
 
 ## License
 

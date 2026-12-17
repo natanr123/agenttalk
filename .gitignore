@@ -24,7 +24,7 @@ Thumbs.db
 secrets/
 .aws/
 .claude/settings.local.json
-**/agenttalk/references/local-setup.md
+**/rogerover/references/local-setup.md
 
 # Scratch files and tool output
 tmp/

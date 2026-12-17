@@ -16,7 +16,7 @@ async def collect_directories(process, directories):
     initialized = await request(process, 1, "initialize", {
         "protocolVersion": 1,
         "clientCapabilities": {},
-        "clientInfo": {"name": "agenttalk", "version": "1"},
+        "clientInfo": {"name": "rogerover", "version": "1"},
     })
     capabilities = (initialized.get("agentCapabilities") or {}).get("sessionCapabilities") or {}
     if "list" not in capabilities:

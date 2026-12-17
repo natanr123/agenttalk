@@ -1,0 +1,12 @@
+{
+  "name": "rogerover",
+  "owner": { "name": "natanr123" },
+  "metadata": { "description": "RogerOver messaging for coding agents" },
+  "plugins": [
+    {
+      "name": "rogerover",
+      "source": "./",
+      "description": "Find and message running coding agents locally or over SSH."
+    }
+  ]
+}

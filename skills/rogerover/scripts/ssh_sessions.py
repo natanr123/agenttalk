@@ -133,7 +133,7 @@ async def claude_rpc(recipient=None, body=None):
         await request(server, 1, "initialize", {
             "protocolVersion": "2025-06-18",
             "capabilities": {},
-            "clientInfo": {"name": "agenttalk", "version": "1"},
+            "clientInfo": {"name": "rogerover", "version": "1"},
         })
         await write_packet(server, {"jsonrpc": "2.0", "method": "notifications/initialized"})
         if recipient is None:
@@ -184,7 +184,7 @@ def resolve(provider, target):
     if len(matches) != 1:
         raise ValueError(f"Expected one live {provider} recipient, found {len(matches)}. List again.")
     if provider == "agy":
-        enrolled = json.loads(command("agenttalk", "--json", "agy", "list"))
+        enrolled = json.loads(command("rogerover", "--json", "agy", "list"))
         if not any(item.get("conversation_id") == target for item in enrolled["sessions"]):
             raise RuntimeError("The receiving AGY conversation needs enrollment on this host")
     return matches[0]
@@ -203,7 +203,7 @@ def deliver(provider, target, body):
         return {"status": "queued", "receipt": receipt.strip()}
 
     # The receiver's local adapter owns the registration and credentials.
-    result = json.loads(command("agenttalk", "--json", "agy", "send", row["id"], body=body))
+    result = json.loads(command("rogerover", "--json", "agy", "send", row["id"], body=body))
     if result.get("success") is not True:
         raise RuntimeError("The AGY adapter did not confirm submission")
     return {"status": "submitted"}

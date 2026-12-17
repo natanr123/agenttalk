@@ -1,0 +1,10 @@
+{
+  "name": "rogerover",
+  "version": "0.1.0",
+  "description": "Find live Claude Code, Codex CLI and Antigravity sessions by project. Send messages and get replies locally or over SSH.",
+  "author": { "name": "natanr123" },
+  "homepage": "https://github.com/natanr123/rogerover",
+  "repository": "https://github.com/natanr123/rogerover",
+  "license": "MIT",
+  "keywords": ["messaging", "coding-agents", "claude-code", "codex", "antigravity", "ssh"]
+}
